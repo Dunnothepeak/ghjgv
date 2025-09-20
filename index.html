@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>Infinite Scroll Dictionary — Custom Terms</title>
+<style>
+  :root{--bg:#0b1020;--card:#0f1724;--fg:#f6f7fb;--muted:rgba(246,247,251,.7)}
+  html,body{height:100%;margin:0;background:var(--bg);color:var(--fg);font-family:Inter,system-ui,Segoe UI,Roboto,Helvetica,Arial,sans-serif}
+  .entry{height:100vh;display:flex;align-items:center;justify-content:center;padding:28px;box-sizing:border-box}
+  .card{max-width:900px;width:86%;background:linear-gradient(180deg, rgba(255,255,255,.03), rgba(255,255,255,.02));border-radius:14px;padding:36px;box-shadow:0 20px 50px rgba(2,6,23,.7);}
+  .term{font-size:42px;font-weight:700;margin-bottom:6px}
+  .pos{font-size:14px;color:var(--muted);margin-bottom:12px}
+  .def{font-size:20px;line-height:1.5;color:var(--fg);}
+  .example{margin-top:14px;color:var(--muted);font-size:16px}
+</style>
+</head>
+<body>
+  <div id="container" class="container"></div>
+
+<script>
+  const terms = [
+    {term:'Ahhhhh', pos:'n.', definition:'May nalaman kang hindi maganda', example:'ahhhhhh oki'},
+    {term:'Beh', pos:'n.', definition:'Call sign sa labas', example:'Beh, bili tayo water'},
+    {term:'Cs', pos:'n.', definition:'Abbrivation ng cause', example:'cs all I wanted was you'},
+    {term:'Dibuh', pos:'n.', definition:'Reaction for everything', example:'Dibuhhhhh!?'},
+    {term:'Ewan ko sau', pos:'n.', definition:'Pag hindi mo matiis kagaguhan ko', example:'ewan ko sau gerome'},
+    {term:'Foril', pos:'n.', definition:'Pag ginagaya moko', example:'Foril'},
+    {term:'Gerome', pos:'n.', definition:'Super serious', example:'isa Gerome!'},
+    {term:'Hatdog', pos:'n.', definition:'Rage bait', example:'Ha? Hatdog'},
+    {term:'Ihhh', pos:'n.', definition:'Nahihiya', example:'ihhhhhh kahiya'},
+    {term:'Kaw bahala', pos:'n.', definition:'May gusto ka pero gusto mo ako mag decide', example:'sigi, kaw bahala'},
+    {term:'Lae', pos:'n.', definition:'Natanggi', example:'lae naman'},
+    {term:'Manga', pos:'n.', definition:'Buntis buntisan', example:'nag ccrave ako sa manga'},
+    {term:'Nig-', pos:'adj.', definition:'Favorite word', example:'ngga'},
+    {term:'Ohhhh', pos:'n.', definition:'Reply pag walang maireply', example:'ohhhhhhhh'},
+    {term:'Putangina😭', pos:'adj.', definition:'Masaya, galit, malungkot', example:'putangina talaga'},
+    {term:'Que', pos:'n.', definition:'Lyrics', example:'Por que Contigo'},
+    {term:'Regla', pos:'n.', definition:'My demise', example:'lapit na regla ko'},
+    {term:'Sus', pos:'n.', definition:'Doubt', example:'sus, dun kana'},
+    {term:'Tite', pos:'n.', definition:'Favorite object', example:'i want tite'},
+    {term:'Update', pos:'n.', definition:'Update', example:'uwi na po'},
+    {term:'Wala', pos:'n.', definition:'Fake news', example:'wala nga akong galit'},
+    {term:'Yown', pos:'v.', definition:'Reaction pag may magandang nangyari', example:'yown, ginalaw na ang baso'}
+  ];
+
+  const container = document.getElementById('container');
+  let nextIndex = 0;
+  const BATCH = 2;
+
+  function makeEntry(obj){
+    const wrapper = document.createElement('div');
+    wrapper.className = 'entry';
+    const card = document.createElement('div'); card.className = 'card';
+    const term = document.createElement('div'); term.className='term'; term.textContent = obj.term;
+    const pos = document.createElement('div'); pos.className='pos'; pos.textContent = obj.pos;
+    const def = document.createElement('div'); def.className='def'; def.textContent = obj.definition;
+    card.appendChild(term); card.appendChild(pos); card.appendChild(def);
+    if(obj.example){ const ex = document.createElement('div'); ex.className='example'; ex.textContent = '"' + obj.example + '"'; card.appendChild(ex); }
+    wrapper.appendChild(card);
+    return wrapper;
+  }
+
+  function appendBatch(){
+    for(let i=0;i<BATCH;i++){
+      const idx = nextIndex % terms.length;
+      container.appendChild(makeEntry(terms[idx]));
+      nextIndex++;
+    }
+  }
+
+  appendBatch(); appendBatch();
+
+  window.addEventListener('scroll', ()=>{
+    if(window.innerHeight + window.scrollY >= document.body.offsetHeight - 400){
+      appendBatch();
+    }
+  });
+</script>
+</body>
+</html>
